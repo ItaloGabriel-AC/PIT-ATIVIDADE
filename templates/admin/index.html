@@ -1,0 +1,15 @@
+
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Admin - Produtos</title><link rel="stylesheet" href="/static/css/style.css"></head>
+<body>
+  <h1>Admin - Produtos</h1>
+  <a href="/admin/product/new">Novo Produto</a>
+  <ul>
+  {% for p in produtos %}
+    <li>{{ p.nome }} - R$ {{ '%.2f'|format(p.preco) }}</li>
+  {% else %}
+    <li>Sem produtos</li>
+  {% endfor %}
+  </ul>
+  <a href="/">Voltar ao site</a>
+</body></html>

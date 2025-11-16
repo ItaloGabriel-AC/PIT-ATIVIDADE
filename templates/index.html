@@ -1,0 +1,29 @@
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Cafeteria Gourmet</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header><h1>Cafeteria Gourmet</h1><a href="/admin/">Admin</a></header>
+  <main>
+    <section id="produtos">
+      {% for p in produtos %}
+      <article class="card">
+        <img src="{{ p.imagem_url or '/static/img/placeholder.png' }}" alt="{{ p.nome }}">
+        <h3>{{ p.nome }}</h3>
+        <p>{{ p.descricao }}</p>
+        <p class="price">R$ {{ '%.2f'|format(p.preco) }}</p>
+        <a href="/products/{{ p.id }}">Ver</a>
+        <button class="add" data-id="{{ p.id }}">Adicionar</button>
+      </article>
+      {% else %}
+      <p>Nenhum produto cadastrado.</p>
+      {% endfor %}
+    </section>
+  </main>
+<script src="/static/js/cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>{{ produto.nome }}</title><link rel="stylesheet" href="/static/css/style.css"></head>
+<body>
+  <a href="/">Voltar</a>
+  <h1>{{ produto.nome }}</h1>
+  <img src="{{ produto.imagem_url or '/static/img/placeholder.png' }}" alt="{{ produto.nome }}">
+  <p>{{ produto.descricao }}</p>
+  <p>Preço: R$ {{ '%.2f'|format(produto.preco) }}</p>
+  <button id="add" data-id="{{ produto.id }}">Adicionar ao carrinho</button>
+<script>
+document.getElementById('add').addEventListener('click', async ()=>{
+  const id = document.getElementById('add').dataset.id;
+  const res = await fetch('/products/api/add_to_cart', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({product_id: id, qty: 1})
+  });
+  alert('Adicionado ao carrinho');
+});
+</script>
+</body>
+</html>
